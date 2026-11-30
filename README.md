@@ -1,29 +1,28 @@
-COMP 3550 Group Project: Whack-A-Mole Game (MIPS Assembly)
+# COMP 3550 Group Project: Whack-A-Mole Game (MIPS Assembly)
 
-Project Overview
+## Project Overview
 
 This project is a Whack-A-Mole game developed in MIPS Assembly using the MARS 4.5 simulator. The game features a graphical 3×3 playing board where a mole randomly appears in one of nine holes. The player’s objective is to hit as many moles as possible before time runs out.
 
 The game uses MARS system calls for timing and random number generation, memory-mapped I/O for keyboard input, and the Bitmap Display tool to render the game board and graphics.
 
-Features
+## Features
 
-* Random Mole Placement: A mole randomly appears in one of nine positions on the 3×3 board.
-* 30-Second Timer: Players have 30 seconds to achieve the highest score possible.
-* Keyboard Controls: Use the number keys 1–9 to select a hole.
-* Input Time Limit: Players have 3 seconds to respond to each mole.
-* Scoring System: Earn one point for every successful hit.
-* Graphical Display: Uses MARS Bitmap Display to render the board, mole, hammer, and game-over screen.
-* Game-Over Screen: Displays the final score when the game ends.
+**Random Mole Placement:** A mole randomly appears in one of nine positions on the 3×3 board.
+**30-Second Timer:** Players have 30 seconds to achieve the highest score possible.
+**Keyboard Controls:** Use the number keys 1–9 to select a hole.
+**Input Time Limit:** Players have 3 seconds to respond to each mole.
+**Scoring System:** Earn one point for every successful hit.
+**Graphical Display:** Uses MARS Bitmap Display to render the board, mole, hammer, and game-over screen.
+**Game-Over Screen:** Displays the final score when the game ends.
 
-Requirements
+## Requirements
+**MARS 4.5 MIPS Simulator**
+**Java Runtime Environment**
+**MARS Bitmap Display tool**
+**MARS Keyboard and Display MMIO Simulator**
 
-* MARS 4.5 MIPS Simulator
-* Java Runtime Environment
-* MARS Bitmap Display tool
-* MARS Keyboard and Display MMIO Simulator
-
-Setup Instructions
+## Setup Instructions
 
 1. Download and Open MARS
     * Download MARS 4.5.
@@ -48,7 +47,7 @@ Setup Instructions
     * Click Run to start the game.
     * Make sure both display tools are connected before playing.
 
-How to Play
+## How to Play
 
 1. The game begins with a 30-second countdown.
 2. A mole randomly appears in one of the nine holes.
@@ -58,7 +57,7 @@ How to Play
 6. Continue hitting moles until the 30-second timer expires.
 7. The game displays the Game Over screen and your final score.
 
-Board Layout
+## Board Layout
 
 The nine holes are arranged in the following order:
 
@@ -66,7 +65,7 @@ The nine holes are arranged in the following order:
 4	5	6
 7	8	9
 
-Technologies Used
+## Technologies Used
 
 * MIPS Assembly Language
 * MARS 4.5 Simulator
