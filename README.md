@@ -52,7 +52,7 @@ The game uses MARS system calls for timing and random number generation, memory-
 1. The game begins with a 30-second countdown.
 2. A mole randomly appears in one of the nine holes.
 3. Press the corresponding number key (1–9) to hit the mole.
-4. Each successful hit increases your score by one point.
+4. Each successful hit increases your score by one point. Unsuccessful hit decreases your score by one point.
 5. You have 3 seconds to respond before the opportunity to hit the mole expires.
 6. Continue hitting moles until the 30-second timer expires.
 7. The game displays the Game Over screen and your final score.
