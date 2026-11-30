@@ -335,17 +335,25 @@ delay:
 # No return values
 #======================================
 
-# Add 1 point if correct
+# Add 1 point if correct, subtract 1 if incorrect
 point_add:
     
-    # If not correct, jump to the end
-    beq $a0, $zero, point_add_end
-
-    # If correct, add 1 point
+    # If correct, jump to add point
+    bne $a0, $zero, point_add_correct
+    
+    # If incorrect, subtract a point
+    lw $t5, score
+    blez $t5, point_add_end
+    addi $t5, $t5, -1
+    sw $t5, score
+    j point_add_end
+   
+point_add_correct:
+    #If correct, add a point
     lw $t5, score
     addi $t5, $t5, 1
     sw $t5, score
-
+    
 point_add_end:
 
     # Return to the caller
@@ -842,4 +850,3 @@ skip_letter_pixel:
     addi $sp, $sp, 4
 
     jr $ra
-
