@@ -57,14 +57,6 @@ The game uses MARS system calls for timing and random number generation, memory-
 6. Continue hitting moles until the 30-second timer expires.
 7. The game displays the Game Over screen and your final score.
 
-## Board Layout
-
-The nine holes are arranged in the following order:
-
-1	2	3
-4	5	6
-7	8	9
-
 ## Technologies Used
 
 * MIPS Assembly Language
