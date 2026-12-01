@@ -22,6 +22,7 @@ score_nextline: .asciiz "\n"
 game_over_label: .asciiz "GAME OVER\n"
 game_over_score: .asciiz "Final Score: "
 
+select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter 3500\n- Medium = Enter 2500\n- Hard = Enter 1500\n"
 
 #===============================================
 # Don't change these registers
@@ -29,6 +30,7 @@ game_over_score: .asciiz "Final Score: "
 # $s1 = starting time
 # $s4 = mole position (1-9)
 # $s5 = converted user input
+# $s6 = time limit
 #===============================================
 
 # LETTERS FOR GAMEOVER
@@ -64,6 +66,14 @@ letter_R:
 .globl main
 
 main:
+   la $a0, select_difficulty_label
+   li $v0, 4
+   syscall
+
+   li $v0, 5
+   syscall
+   move $s6, $v0
+
     # Get game start time
     li $v0, 30
     syscall
@@ -484,7 +494,7 @@ get_input:
    move $t0, $a0 # $t0 = the starting time
 
    # Set the time limit
-   li $t1, 3000 # $t1 = the time limit == 3 seconds
+   move $t1, $s6 # $t1 = the time limit
 
 get_input_check_time:
 
