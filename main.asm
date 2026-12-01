@@ -66,10 +66,12 @@ letter_R:
 .globl main
 
 main:
+   # Show the options
    la $a0, select_difficulty_label
    li $v0, 4
    syscall
 
+   # Get the input from the user
    li $v0, 5
    syscall
    move $s6, $v0
