@@ -686,7 +686,7 @@ clear_bitmap:
 game_over_bitmap:
 
     #------------------------------------------
-    # 2. Draw GAME in red
+    # 2. Draw GAME in red, white, yellow, and blue
     #------------------------------------------
 
     li $a0, 19
@@ -714,7 +714,7 @@ game_over_bitmap:
     jal draw_letter
 
     #------------------------------------------
-    # 3. Draw OVER in white
+    # 3. Draw OVER in red, white, yellow, and blue
     #------------------------------------------
 
     li $a0, 19
