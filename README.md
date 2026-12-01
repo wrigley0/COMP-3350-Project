@@ -15,7 +15,7 @@ The game uses MARS system calls for timing and random number generation, memory-
 **Scoring System:** Earn one point for every successful hit.
 **Graphical Display:** Uses MARS Bitmap Display to render the board, mole, hammer, and game-over screen.
 **Game-Over Screen:** Displays the final score when the game ends.
-**Game Difficulty Levels** Easy, medium, and hard that changes the delay of mole disappearance
+**Game Difficulty Levels:** Easy, medium, and hard that changes the delay of mole disappearance
 
 ## Requirements
 **MARS 4.5 MIPS Simulator**
