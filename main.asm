@@ -21,6 +21,7 @@ score_nextline: .asciiz "\n"
 
 game_over_label: .asciiz "GAME OVER\n"
 game_over_score: .asciiz "Final Score: "
+game_replay_label: .asciiz "\nPress R to play again or Q to quit.\n"
 
 select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter 3500\n- Medium = Enter 2500\n- Hard = Enter 1500\n"
 
@@ -76,6 +77,7 @@ main:
    syscall
    move $s6, $v0
 
+game_start:
     # Get game start time
     li $v0, 30
     syscall
@@ -154,9 +156,13 @@ game_over:
     lw $a0, score
     syscall
 
-    # Terminate program
-    li $v0, 10
+    # Print the game replay options
+    li $v0, 4
+    la $a0, game_replay_label
     syscall
+
+    # Wait for the user to play again or quit
+    j game_replay
 
 
 #===================================================================================================
@@ -862,3 +868,74 @@ skip_letter_pixel:
     addi $sp, $sp, 4
 
     jr $ra
+
+#===================================================================================================
+# game_replay procedure starts
+#===================================================================================================
+# No inputs
+# No return values
+#======================================
+
+# Wait for the user to play again or quit
+game_replay:
+
+    # Check the keyboard control register
+    lw $t0, 0xFFFF0000($zero)
+    andi $t0, $t0, 1
+    beq $t0, $zero, game_replay
+
+    # Get the keyboard input
+    lw $t1, 0xFFFF0004($zero)
+    andi $t1, $t1, 0xFF
+
+    # Check if the user pressed R or r
+    beq $t1, 82, game_replay_reset
+    beq $t1, 114, game_replay_reset
+
+    # Check if the user pressed Q or q
+    beq $t1, 81, game_replay_end
+    beq $t1, 113, game_replay_end
+
+    # Check the keyboard again if the input is invalid
+    j game_replay
+
+game_replay_reset:
+
+    # Reset the score
+    sw $zero, score
+
+    # Reset the mole position and converted user input
+    li $s4, 0
+    li $s5, 0
+
+    # Get the starting address of the bitmap
+    la $t0, bitmap
+    li $t1, 0
+    lw $t2, black
+
+game_replay_clear_bitmap:
+
+    # Set the current pixel to black
+    sw $t2, 0($t0)
+
+    # Move to the next pixel
+    addi $t0, $t0, 4
+
+    # Increment the pixel counter
+    addi $t1, $t1, 1
+
+    # Continue until all 4096 pixels are cleared
+    blt $t1, 4096, game_replay_clear_bitmap
+
+    # Start a new game with the same difficulty
+    j game_start
+
+game_replay_end:
+
+    # Terminate the program
+    li $v0, 10
+    syscall
+
+#===================================================================================================
+# game_replay procedure ends
+#===================================================================================================
