@@ -11,7 +11,7 @@ The game uses MARS system calls for timing and random number generation, memory-
 **Random Mole Placement:** A mole randomly appears in one of nine positions on the 3×3 board.
 **30-Second Timer:** Players have 30 seconds to achieve the highest score possible.
 **Keyboard Controls:** Use the number keys 1–9 to select a hole.
-**Input Time Limit:** Players have 3 seconds to respond to each mole.
+**Input Time Limit:** Players have 1.5, 2.5, or 3.5 seconds to respond to each mole.
 **Scoring System:** Earn one point for every successful hit.
 **Graphical Display:** Uses MARS Bitmap Display to render the board, mole, hammer, and game-over screen.
 **Game-Over Screen:** Displays the final score when the game ends.
@@ -54,7 +54,7 @@ The game uses MARS system calls for timing and random number generation, memory-
 3. A mole randomly appears in one of the nine holes.
 4. Press the corresponding number key (1–9) to hit the mole.
 5. Each successful hit increases your score by one point. Unsuccessful hit decreases your score by one point.
-6. You have 3 seconds to respond before the opportunity to hit the mole expires.
+6. You have 1.5, 2.5, or 3.5 seconds to respond before the opportunity to hit the mole expires.
 7. Continue hitting moles until the 30-second timer expires.
 8. The game displays the Game Over screen and your final score.
 
