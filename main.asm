@@ -23,7 +23,7 @@ game_over_label: .asciiz "GAME OVER\n"
 game_over_score: .asciiz "Final Score: "
 game_replay_label: .asciiz "\nPress R to play again or Q to quit.\n"
 
-select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter 3500\n- Medium = Enter 2500\n- Hard = Enter 500\n- Impossible = Enter 100\n"
+select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter 3500\n- Medium = Enter 2500\n- Hard = Enter 1500\n- Impossible = Enter 750\n"
 
 #===============================================
 # Don't change these registers
