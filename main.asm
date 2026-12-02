@@ -23,7 +23,7 @@ game_over_label: .asciiz "GAME OVER\n"
 game_over_score: .asciiz "Final Score: "
 game_replay_label: .asciiz "\nPress R to play again or Q to quit.\n"
 
-select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter E\n- Medium = Enter M\n- Hard = Enter H\n- Impossible = Enter I"
+select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter E\n- Medium = Enter M\n- Hard = Enter H\n"
 
 signal_label: .asciiz "\nPress s to start\n"
 
