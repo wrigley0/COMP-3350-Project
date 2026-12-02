@@ -74,7 +74,8 @@ main:
    
    # Wait for the signal
    la $a0, signal_label
-   li $a1, 115
+   li $a1, 83
+   li $a2, 115
    jal display_and_keyboard
 
 game_start:
@@ -209,18 +210,24 @@ select_difficulty_read_keyboard:
    # Load the keyboard data
    lw $t1, 0xFFFF0004($zero) # Read keyboard data
    beq $t1, 69, select_difficulty_end # Compare it with the goal
+   beq $t1, 101, select_difficulty_end # Compare it with the goal
    beq $t1, 77, select_difficulty_end # Compare it with the goal
-   bne $t1, 72, select_difficulty_check_display # Compare it with the goal
+   beq $t1, 109, select_difficulty_end # Compare it with the goal
+   beq $t1, 72, select_difficulty_end # Compare it with the goal
+   bne $t1, 104, select_difficulty_check_display # Compare it with the goal
    
 select_difficulty_end:
 
    # Store the result to $s6
    li $s6, 1500
    beq $t1, 72, select_difficulty_return
+   beq $t1, 104, select_difficulty_return
    li $s6, 2500
    beq $t1, 77, select_difficulty_return
+   beq $t1, 109, select_difficulty_return
    li $s6, 3500
    beq $t1, 69, select_difficulty_return
+   beq $t1, 101, select_difficulty_return
    
 select_difficulty_return:
    
@@ -235,7 +242,8 @@ select_difficulty_return:
 # display_and_keyboard procedure starts
 #===================================================================================================
 # $a0 = label
-# $a1 = goal
+# $a1 = goal 1
+# $a2 = goal 2
 # No return values
 #======================================
 
@@ -276,7 +284,8 @@ display_and_keyboard_read_keyboard:
 
    # Load the keyboard data
    lw $t1, 0xFFFF0004($zero) # Read keyboard data
-   bne $t1, $a1, display_and_keyboard_check_display # Compare it with the goal
+   beq $t1, $a1, display_and_keyboard_end # Compare it with the goal
+   bne $t1, $a2, display_and_keyboard_check_display # Compare it with the goal
    
 display_and_keyboard_end:
    
