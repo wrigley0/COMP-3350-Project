@@ -21,9 +21,10 @@ score_nextline: .asciiz "\n"
 
 game_over_label: .asciiz "GAME OVER\n"
 game_over_score: .asciiz "Final Score: "
-game_replay_label: .asciiz "\nPress R to play again or Q to quit.\n"
 
-select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter 3500\n- Medium = Enter 2500\n- Hard = Enter 1500\n- Impossible = Enter 750\n"
+select_difficulty_label: .asciiz "Select difficulty:\n- Easy = Enter E\n- Medium = Enter M\n- Hard = Enter H\n"
+
+signal_label: .asciiz "\nPress s to start\n"
 
 #===============================================
 # Don't change these registers
@@ -67,17 +68,14 @@ letter_R:
 .globl main
 
 main:
-   # Show the options
-   la $a0, select_difficulty_label
-   li $v0, 4
-   syscall
+   # Select difficulty
+   jal select_difficulty
+   
+   # Wait for the signal
+   la $a0, signal_label
+   li $a1, 115
+   jal display_and_keyboard
 
-   # Get the input from the user
-   li $v0, 5
-   syscall
-   move $s6, $v0
-
-game_start:
     # Get game start time
     li $v0, 30
     syscall
@@ -156,14 +154,132 @@ game_over:
     lw $a0, score
     syscall
 
-    # Print the game replay options
-    li $v0, 4
-    la $a0, game_replay_label
+    # Terminate program
+    li $v0, 10
     syscall
 
-    # Wait for the user to play again or quit
-    j game_replay
+#===================================================================================================
+# select_difficulty procedure starts
+#===================================================================================================
+# No inputs
+# No return values
+#======================================
 
+select_difficulty:
+   
+select_difficulty_check_display:
+
+   # Check the display control register
+   li $t0, 1 # Load 1 to $t0
+   sw $t0, 0xFFFF0008($zero) # Store 1 to the display control register
+   lw $t0, 0xFFFF0008($zero) # Load display control register
+   bne $t0, 1, select_difficulty_check_display # Check again if not ready yet
+
+select_difficulty_show_display:
+
+   # Load input
+   la $t1, select_difficulty_label # Get the address of the label
+   
+select_difficulty_show_display_loop:
+
+   # Display all characters
+   lb $t2, ($t1) # Load the byte
+   sb $t2, 0xFFFF000C($zero) # Store the byte to the address
+   addi $t1, $t1, 1 # Move 1 byte
+   bne $t2, $zero, select_difficulty_show_display_loop # If the null character is not reached, loop
+   
+   # Restore the value
+   move $t0, $zero # Move 0 to $t0
+   sw $t0, 0xFFFF0008($zero) # Store it to the address
+
+select_difficulty_check_keyboard:
+   
+   # Check the keyboard control register
+   lw $t0, 0xFFFF0000($zero) # Load keyboard control register
+   beq $t0, $zero, select_difficulty_check_keyboard # Check again if no input yet
+   
+select_difficulty_read_keyboard:
+
+   # Load the keyboard data
+   lw $t1, 0xFFFF0004($zero) # Read keyboard data
+   beq $t1, 69, select_difficulty_end # Compare it with the goal
+   beq $t1, 77, select_difficulty_end # Compare it with the goal
+   bne $t1, 72, select_difficulty_check_display # Compare it with the goal
+   
+select_difficulty_end:
+
+   # Store the result to $s6
+   li $s6, 1500
+   beq $t1, 72, select_difficulty_return
+   li $s6, 2500
+   beq $t1, 77, select_difficulty_return
+   li $s6, 3500
+   beq $t1, 69, select_difficulty_return
+   
+select_difficulty_return:
+   
+   # Return to the caller
+   jr $ra
+    
+#===================================================================================================
+# select_difficulty procedure ends
+#===================================================================================================
+
+#===================================================================================================
+# display_and_keyboard procedure starts
+#===================================================================================================
+# $a0 = label
+# $a1 = goal
+# No return values
+#======================================
+
+display_and_keyboard:
+
+display_and_keyboard_check_display:
+
+   # Check the display control register
+   li $t0, 1 # Load 1 to $t0
+   sw $t0, 0xFFFF0008($zero) # Store 1 to the display control register
+   lw $t0, 0xFFFF0008($zero) # Load display control register
+   bne $t0, 1, display_and_keyboard_check_display # Check again if not ready yet
+
+display_and_keyboard_show_display:
+
+   # Load input
+   move $t1, $a0 # Get the address of the label
+   
+display_and_keyboard_show_display_loop:
+
+   # Display all characters
+   lb $t2, ($t1) # Load the byte
+   sb $t2, 0xFFFF000C($zero) # Store the byte to the address
+   addi $t1, $t1, 1 # Move 1 byte
+   bne $t2, $zero, display_and_keyboard_show_display_loop # If the null character is not reached, loop
+   
+   # Restore the value
+   move $t0, $zero # Move 0 to $t0
+   sw $t0, 0xFFFF0008($zero) # Store it to the address
+
+display_and_keyboard_check_keyboard:
+   
+   # Check the keyboard control register
+   lw $t0, 0xFFFF0000($zero) # Load keyboard control register
+   beq $t0, $zero, display_and_keyboard_check_keyboard # Check again if no input yet
+   
+display_and_keyboard_read_keyboard:
+
+   # Load the keyboard data
+   lw $t1, 0xFFFF0004($zero) # Read keyboard data
+   bne $t1, $a1, display_and_keyboard_check_display # Compare it with the goal
+   
+display_and_keyboard_end:
+   
+   # Return to the caller
+   jr $ra
+
+#===================================================================================================
+# display_and_keyboard procedure ends
+#===================================================================================================
 
 #===================================================================================================
 # draw_board procedure starts
@@ -489,7 +605,7 @@ draw_hammer_end:
 #===================================================================================================
 # get_input procedure starts
 #===================================================================================================
-# No inputs
+# $s6 = difficulty
 # $v0 = User input
 #======================================
 
@@ -692,7 +808,7 @@ clear_bitmap:
 game_over_bitmap:
 
     #------------------------------------------
-    # 2. Draw GAME in red, white, yellow, and blue
+    # 2. Draw GAME in red
     #------------------------------------------
 
     li $a0, 19
@@ -720,7 +836,7 @@ game_over_bitmap:
     jal draw_letter
 
     #------------------------------------------
-    # 3. Draw OVER in red, white, yellow, and blue
+    # 3. Draw OVER in white
     #------------------------------------------
 
     li $a0, 19
@@ -868,74 +984,3 @@ skip_letter_pixel:
     addi $sp, $sp, 4
 
     jr $ra
-
-#===================================================================================================
-# game_replay procedure starts
-#===================================================================================================
-# No inputs
-# No return values
-#======================================
-
-# Wait for the user to play again or quit
-game_replay:
-
-    # Check the keyboard control register
-    lw $t0, 0xFFFF0000($zero)
-    andi $t0, $t0, 1
-    beq $t0, $zero, game_replay
-
-    # Get the keyboard input
-    lw $t1, 0xFFFF0004($zero)
-    andi $t1, $t1, 0xFF
-
-    # Check if the user pressed R or r
-    beq $t1, 82, game_replay_reset
-    beq $t1, 114, game_replay_reset
-
-    # Check if the user pressed Q or q
-    beq $t1, 81, game_replay_end
-    beq $t1, 113, game_replay_end
-
-    # Check the keyboard again if the input is invalid
-    j game_replay
-
-game_replay_reset:
-
-    # Reset the score
-    sw $zero, score
-
-    # Reset the mole position and converted user input
-    li $s4, 0
-    li $s5, 0
-
-    # Get the starting address of the bitmap
-    la $t0, bitmap
-    li $t1, 0
-    lw $t2, black
-
-game_replay_clear_bitmap:
-
-    # Set the current pixel to black
-    sw $t2, 0($t0)
-
-    # Move to the next pixel
-    addi $t0, $t0, 4
-
-    # Increment the pixel counter
-    addi $t1, $t1, 1
-
-    # Continue until all 4096 pixels are cleared
-    blt $t1, 4096, game_replay_clear_bitmap
-
-    # Start a new game with the same difficulty
-    j game_start
-
-game_replay_end:
-
-    # Terminate the program
-    li $v0, 10
-    syscall
-
-#===================================================================================================
-# game_replay procedure ends
-#===================================================================================================
