@@ -210,14 +210,11 @@ select_difficulty_read_keyboard:
    lw $t1, 0xFFFF0004($zero) # Read keyboard data
    beq $t1, 69, select_difficulty_end # Compare it with the goal
    beq $t1, 77, select_difficulty_end # Compare it with the goal
-   beq $t1, 72, select_difficulty_end # Compare it with the goal
-   bne $t1, 73, select_difficulty_check_display # Compare it with the goal
+   bne $t1, 72, select_difficulty_check_display # Compare it with the goal
    
 select_difficulty_end:
 
    # Store the result to $s6
-   li $s6, 750
-   beq $t1, 73, select_difficulty_return
    li $s6, 1500
    beq $t1, 72, select_difficulty_return
    li $s6, 2500
